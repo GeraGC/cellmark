@@ -51,7 +51,7 @@ cellmark = "cellmark.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-cellmark = ["i18n/*.json", "schema/*.json", "site/assets/*", "templates/**/*", "templates/*/tests/submissions/.gitkeep"]
+cellmark = ["i18n/*.json", "schema/*.json", "site/assets/*", "site/assets/mathjax/**/*", "templates/**/*", "templates/*/tests/submissions/.gitkeep"]
 
 [tool.ruff]
 line-length = 120

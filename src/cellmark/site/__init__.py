@@ -111,6 +111,9 @@ def build_site(cfg, paths, summary, log=print):
         os.makedirs(d, exist_ok=True)
     for name in ("cellmark.css", "app.js", "review.js", "grade.js", "configedit.js"):
         shutil.copyfile(str(resources.files(__package__).joinpath("assets", name)), os.path.join(dirs["assets"], name))
+    # bundled MathJax: maths renders without a network connection
+    shutil.copytree(str(resources.files(__package__).joinpath("assets", "mathjax")),
+                    os.path.join(dirs["assets"], "mathjax"), dirs_exist_ok=True)
 
     students = []
     for res, parts, total, prov in summary:

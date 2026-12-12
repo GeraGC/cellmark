@@ -128,3 +128,6 @@ Issues and pull requests are welcome. Set up with `pip install -e ".[dev]"`, the
 ## License
 
 MIT: see [LICENSE](LICENSE). Changes: [CHANGELOG.md](CHANGELOG.md).
+
+The site bundles [MathJax](https://www.mathjax.org) 3.2.2, unmodified, under the Apache License 2.0
+([src/cellmark/site/assets/mathjax/](src/cellmark/site/assets/mathjax/)).

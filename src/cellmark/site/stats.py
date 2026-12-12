@@ -69,7 +69,7 @@ def histogram_svg(U, totals, maxtot, pass_mark):
     def y(v):
         return mt + ph - ph * v / ymax
     bw = pw / nb
-    out = [f"<svg viewBox='0 0 {W} {H}' role='img' aria-label='{esc(U['distribution'])}'>"]
+    out = [f"<svg class='chart' viewBox='0 0 {W} {H}' role='img' aria-label='{esc(U['distribution'])}'>"]
     for v in range(0, ymax + 1, step):
         out.append(f"<line class='grid' x1='{ml}' x2='{W - mr}' y1='{y(v):.1f}' y2='{y(v):.1f}'/>"
                    f"<text x='{ml - 6}' y='{y(v) + 4:.1f}' text-anchor='end'>{v}</text>")
@@ -97,7 +97,7 @@ def outcomes_svg(U, part_stats):
     W, rowh, ml, mr = 640, 30, 44, 10
     H = rowh * len(part_stats) + 6
     pw = W - ml - mr
-    out = [f"<svg viewBox='0 0 {W} {H}' role='img' aria-label='{esc(U['per_part'])}'>"]
+    out = [f"<svg class='chart' viewBox='0 0 {W} {H}' role='img' aria-label='{esc(U['per_part'])}'>"]
     for i, ps in enumerate(part_stats):
         yy = 4 + i * rowh
         out.append(f"<text x='{ml - 8}' y='{yy + 15}' text-anchor='end' class='val'>{esc(ps['part'])}</text>")
@@ -122,7 +122,7 @@ def mean_pct_svg(U, part_stats):
     W, rowh, ml, mr = 640, 26, 44, 60
     H = rowh * len(part_stats) + 6
     pw = W - ml - mr
-    out = [f"<svg viewBox='0 0 {W} {H}' role='img' aria-label='{esc(U['mean_per_part'])}'>"]
+    out = [f"<svg class='chart' viewBox='0 0 {W} {H}' role='img' aria-label='{esc(U['mean_per_part'])}'>"]
     for v in (0, 25, 50, 75, 100):
         xx = ml + pw * v / 100
         out.append(f"<line class='grid' x1='{xx:.1f}' x2='{xx:.1f}' y1='0' y2='{H}'/>")

@@ -11,7 +11,7 @@
 - **`cellmark test` and `cellmark try`**: the solutions must get full marks, the blank template nothing, and
   fictional test students what `tests/expected.json` says.
 - **The site**: an overview, one page per student (answers next to keys, highlighted code, the full notebook),
-  statistics, and student reports without flags. It works opened from disk.
+  statistics, and student reports without flags. It works opened from disk, offline: MathJax is bundled.
 - **Grading mode** in the browser, replacing spreadsheets: by question or by student, keyboard shortcuts,
   comments, identical answers in one go, undo. Saved by `cellmark serve`, or exported from the browser and
   merged with `cellmark import-review`; conflicts between reviewers are reported, never overwritten.

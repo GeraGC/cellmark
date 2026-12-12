@@ -19,6 +19,7 @@ input/
 # ...but not the package's own source folders with the same names.
 !src/cellmark/review/
 !src/cellmark/site/
+!src/cellmark/site/assets/mathjax/input/
 
 # Internal planning notes (mention the original course): never commit
 PLAN.md

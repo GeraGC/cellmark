@@ -3,9 +3,20 @@ from importlib import resources
 
 from .render import esc, markdown, section_code
 
-MATHJAX = """<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']],displayMath:[['$$','$$'],
-['\\\\[','\\\\]']],macros:{Bold:['\\\\mathbb{#1}',1],texttt:['\\\\text{#1}',1]}}};</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>"""
+MATHJAX_CDN = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+_MATHJAX_CONFIG = """<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']],displayMath:[['$$','$$'],
+['\\\\[','\\\\]']],macros:{Bold:['\\\\mathbb{#1}',1],texttt:['\\\\text{#1}',1]}}};</script>"""
+
+
+def mathjax(assets="assets/"):
+    """MathJax tags: the copy bundled in the site (assets/mathjax/, works offline), or the CDN if that copy is
+    missing, as for a report opened on its own after being sent to the student."""
+    fallback = ("var s=document.createElement('script');s.async=true;s.src='" + MATHJAX_CDN + "';"
+                "document.head.appendChild(s);")
+    return _MATHJAX_CONFIG + f'\n<script async src="{assets}mathjax/tex-svg.js" onerror="{fallback}"></script>'
+
+
+MATHJAX = mathjax()
 
 
 def css():
@@ -52,7 +63,8 @@ def render_report(cfg, cat, res, parts, total, provisional, statements, sections
     maxtot = sum(p["points"] for p in parts)
     h = [f"<!doctype html><html lang='{esc(cfg['language'])}'><head><meta charset='utf-8'>"
          f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-         f"<title>{esc(R['results'])} {esc(res['student_id'])}</title><style>{css()}</style>{MATHJAX}</head><body>",
+         f"<title>{esc(R['results'])} {esc(res['student_id'])}</title><style>{css()}</style>"
+         + mathjax("../assets/") + "</head><body>",
          f"<h1>{esc(cfg.get('title') or R['results'])}</h1>",
          f"<p><b>{esc(name or R['no_name'])}</b> — {esc(R['id'])} {esc(res['student_id'])}</p>",
          "<div class='scroll'><table><tr><th class='l'>" + esc(R["part"]) + "</th>"

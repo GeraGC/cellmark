@@ -40,7 +40,8 @@ def test_site_from_numpy_example(numpy_example, monkeypatch):
     monkeypatch.chdir(numpy_example)
     assert main(["all", "--dir", "tests/submissions"]) == 0
     site = numpy_example / "site"
-    for f in ("index.html", "student.html", "stats.html", "assets/app.js", "assets/cellmark.css", "data/exam.js",
+    for f in ("index.html", "student.html", "stats.html", "assets/app.js", "assets/cellmark.css",
+              "assets/mathjax/tex-svg.js", "assets/mathjax/input/tex/extensions/color.js", "data/exam.js",
               "data/students.js", "data/s/100024.js", "notebooks/100024.ipynb", "notebooks/100024.submitted.ipynb"):
         assert (site / f).exists(), f
     students = json.loads((site / "data" / "students.js").read_text().split("CELLMARK.students = ", 1)[1].rstrip(";\n"))
@@ -52,6 +53,9 @@ def test_site_from_numpy_example(numpy_example, monkeypatch):
         text = (site / "reports" / fn).read_text()
         for code in ("NO_CODE", "FORMAT_ALT", "PARAMS_MISMATCH", "CONSISTENCY", "ID_MISMATCH"):
             assert code not in text, (fn, code)
+    assert "src=\"assets/mathjax/tex-svg.js\"" in (site / "student.html").read_text()  # bundled: works offline
+    report = (site / "reports" / os.listdir(site / "reports")[0]).read_text()
+    assert "src=\"../assets/mathjax/tex-svg.js\"" in report and "cdn.jsdelivr.net" in report  # CDN when alone
     with zipfile.ZipFile(numpy_example / "output" / "feedback.zip") as z:
         assert sorted(z.namelist()) == sorted(os.listdir(site / "reports"))
     review_copy = nbformat.read(site / "notebooks" / "100057.ipynb", as_version=4)

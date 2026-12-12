@@ -1,7 +1,7 @@
 # Student data: what is where
 
-cellmark runs on your computer and sends nothing anywhere. The site loads MathJax from a CDN to render maths;
-everything else is local. Its folders do contain personal data, so it matters where you keep them and with whom
+cellmark runs on your computer and sends nothing anywhere. The site includes its own copy of MathJax to render
+maths, so it works offline. A student report opened on its own, outside the site, loads MathJax from a CDN instead. Its folders do contain personal data, so it matters where you keep them and with whom
 you share them.
 
 | Folder or file | Contains | Share with |

@@ -193,3 +193,31 @@ def test_sagebrush_links(numpy_example, monkeypatch, browser):
     page, errors2 = page_for(browser, f"file://{numpy_example}/site/grade.html#q=1a.rank&f=all")
     page.wait_for_selector("#g-code a.sb")
     assert not errors and not errors2
+
+
+def test_maths_render_offline(numpy_example, monkeypatch, browser, tmp_path):
+    """The bundled MathJax typesets with no network at all; a report on its own falls back to the CDN."""
+    import shutil
+    monkeypatch.chdir(numpy_example)
+    assert main(["all", "--dir", "tests/submissions"]) == 0
+    ctx = browser.new_context()
+    requested = []
+
+    def block(route):
+        requested.append(route.request.url)
+        route.abort()
+    ctx.route("http*://**", block)
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(f"file://{numpy_example}/site/student.html?id=100024")
+    page.wait_for_selector("mjx-container svg", state="attached", timeout=20000)
+    report = sorted((numpy_example / "site" / "reports").iterdir())[0]
+    page.goto(report.as_uri())
+    page.wait_for_selector("mjx-container svg", state="attached", timeout=20000)
+    assert not requested and not errors
+    alone = tmp_path / "alone"
+    alone.mkdir()
+    shutil.copy(report, alone / report.name)
+    page.goto((alone / report.name).as_uri())
+    page.wait_for_function("document.querySelector('script[src*=\"cdn.jsdelivr.net\"]') !== null")

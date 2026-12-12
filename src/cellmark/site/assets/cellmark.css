@@ -75,8 +75,8 @@ pre.src .c,pre.src .c1,pre.src .cm{color:#9ca0a4;font-style:italic}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);padding:5px 9px;border-radius:6px;
 font-size:.85em;display:none;z-index:9;max-width:460px;white-space:pre-line}
 /* charts */
-svg{display:block;width:100%;height:auto} svg text{fill:var(--ink2);font-size:12px;font-family:inherit}
-svg .val{fill:var(--ink);font-weight:600} .grid{stroke:var(--grid);stroke-width:1} .axis{stroke:var(--line)}
+svg.chart{display:block;width:100%;height:auto} svg.chart text{fill:var(--ink2);font-size:12px;font-family:inherit}
+svg.chart .val{fill:var(--ink);font-weight:600} .grid{stroke:var(--grid);stroke-width:1} .axis{stroke:var(--line)}
 .bar{fill:var(--accent)} [data-tip]:hover{opacity:.85}
 .stickybar{position:sticky;top:0;background:var(--surface);z-index:5;padding:6px 0;border-bottom:1px solid var(--line)}
 @media print{nav.top,.controls,.stickybar{display:none}}
