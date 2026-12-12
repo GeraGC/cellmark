@@ -1,0 +1,98 @@
+{
+  "$schema": "../../src/cellmark/schema/config.schema.json",
+  "_help": "Every key but \"parts\" has a default: see docs/configuration.md. Edit it here or in the site's config.html. Paths are relative to this file.",
+  "exam_id": "sample-orthogonality-sage",
+  "title": "Sample exam: orthogonality and least squares",
+  "language": "en",
+  "template": "exam.ipynb",
+  "kernel": {
+    "name": "sagemath",
+    "display_name": "SageMath",
+    "language": "sage"
+  },
+  "students": {
+    "id_var": "STUDENT_ID",
+    "name_vars": {
+      "first_name": "NAME",
+      "last_name": "SURNAME"
+    },
+    "id_pattern": "^[0-9]{6}$"
+  },
+  "intake": {
+    "mode": "plain"
+  },
+  "structure": {
+    "exercise_pattern": "^\\s*(?:#+\\s*|\\*\\*\\s*)(?:Exercise|Problem|Question)\\s+(\\d+)",
+    "part_pattern": "^\\s*(?:#+\\s*|\\*\\*\\s*)(?:Part|Question)\\s*\\(?\\s*([a-z])\\s*\\)",
+    "statement_skip_pattern": "^\\s*(?:\\*\\*)?(?:Answer|Resposta|Respuesta|Réponse|Antwort|Risposta|To answer|Per respondre)\\b",
+    "answer_prefix": "e{part}_"
+  },
+  "grader": {
+    "file": "grader.py",
+    "libs": [
+      "sage"
+    ]
+  },
+  "marking": {
+    "carry_forward_fraction": 1.0,
+    "pass_mark": 5.0
+  },
+  "test": {
+    "solutions": "exam_solutions.ipynb",
+    "blank_id": "300009",
+    "submissions": "tests/submissions",
+    "expected": "tests/expected.json"
+  },
+  "parts": {
+    "1a": {
+      "points": 1,
+      "subparts": {
+        "det": "det(B)"
+      }
+    },
+    "1b": {
+      "points": 1.5,
+      "subparts": {
+        "values": "t with C(t) not invertible"
+      }
+    },
+    "2a": {
+      "points": 1.5,
+      "subparts": {
+        "orthogonal_basis": "Orthogonal basis of U"
+      }
+    },
+    "2b": {
+      "points": 1.5,
+      "subparts": {
+        "projection": "Projection of v onto U"
+      }
+    },
+    "2c": {
+      "points": 1,
+      "subparts": {
+        "distance": "Distance from v to U"
+      }
+    },
+    "3a": {
+      "points": 1.5,
+      "subparts": {
+        "normal_matrix": "AᵀA",
+        "normal_rhs": "Aᵀy"
+      }
+    },
+    "3b": {
+      "points": 1,
+      "subparts": {
+        "coefficients": "Least-squares coefficients (a, b)"
+      }
+    },
+    "3c": {
+      "points": 1,
+      "subparts": {
+        "explanation": "Why the residual is orthogonal"
+      },
+      "manual": true
+    }
+  }
+}

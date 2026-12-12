@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cellmark:schema:grader-payload:1",
+  "title": "cellmark grader payload",
+  "description": "What the injected grader cell displays under the MIME type application/vnd.cellmark+json: facts about one submission. Points are applied later, from config.json.",
+  "type": "object",
+  "required": ["cellmark", "student_id", "parts", "flags"],
+  "properties": {
+    "cellmark": {"const": 1, "description": "payload format version"},
+    "student_id": {"type": "string", "description": "the ID of the file (not the one typed in the notebook)"},
+    "params": {"type": "object", "description": "what params(student_id) returned"},
+    "notebook_id": {"type": ["string", "null"], "description": "the ID typed in the notebook"},
+    "notebook_params": {"type": ["object", "null"], "description": "params of notebook_id, when it differs from the file's and gives other params"},
+    "names": {"type": "object", "additionalProperties": {"type": "string"}, "description": "name variables typed in the notebook"},
+    "flags": {"type": "array", "items": {"$ref": "#/$defs/flag"}, "description": "student-level flags (ID_EMPTY, ID_MISMATCH, ...)"},
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["subparts"],
+        "properties": {"subparts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/subpart"}}}
+      }
+    }
+  },
+  "$defs": {
+    "flag": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "message": {"type": "string"}
+      }
+    },
+    "subpart": {
+      "type": "object",
+      "required": ["status", "score", "notes", "flags"],
+      "properties": {
+        "status": {"enum": ["evaluated", "blank", "undefined", "manual"]},
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "own_score": {"type": "number", "minimum": 0, "maximum": 1, "description": "score counting only consistency with the student's own data (carry-forward)"},
+        "student_latex": {"type": ["string", "null"]},
+        "student_repr": {"type": ["string", "null"]},
+        "key_latex": {"type": ["string", "null"]},
+        "own_key_latex": {"type": ["string", "null"]},
+        "label": {"type": "string"},
+        "blank": {"type": "boolean", "description": "manual subpart left blank"},
+        "notes": {"type": "array", "items": {"type": "string"}, "description": "for the student"},
+        "flags": {"type": "array", "items": {"$ref": "#/$defs/flag"}, "description": "for the reviewer only"}
+      }
+    }
+  }
+}

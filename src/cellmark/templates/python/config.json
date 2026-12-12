@@ -1,0 +1,74 @@
+{
+  "_help": "Every key but \"parts\" has a default; see docs/configuration.md. Paths are relative to this file.",
+  "exam_id": "my-exam-python",
+  "title": "<Exam title>",
+  "language": "en",
+  "template": "exam.ipynb",
+  "kernel": {
+    "name": "python3",
+    "display_name": "Python 3",
+    "language": "python"
+  },
+  "students": {
+    "id_var": "STUDENT_ID",
+    "name_vars": {
+      "first_name": "NAME",
+      "last_name": "SURNAME"
+    },
+    "id_pattern": "^[0-9]{6}$"
+  },
+  "intake": {
+    "mode": "plain",
+    "filename_pattern": "^(?P<id>[0-9]{6})\\.ipynb$"
+  },
+  "class_list": {
+    "file": null,
+    "columns": {
+      "id": "ID number",
+      "first_name": "First name",
+      "last_name": "Last name"
+    }
+  },
+  "grader": {
+    "file": "grader.py",
+    "libs": [
+      "numpy"
+    ]
+  },
+  "run": {
+    "cell_timeout": 60,
+    "parallel_kernels": 4
+  },
+  "marking": {
+    "carry_forward_fraction": 1.0,
+    "pass_mark": 5
+  },
+  "flags": {},
+  "test": {
+    "solutions": "exam_solutions.ipynb",
+    "blank_id": "100009",
+    "submissions": "tests/submissions",
+    "expected": "tests/expected.json"
+  },
+  "parts": {
+    "1a": {
+      "points": 4,
+      "subparts": {
+        "rank": "Rank of A"
+      }
+    },
+    "1b": {
+      "points": 4,
+      "subparts": {
+        "solution": "A solution of Ax = b"
+      }
+    },
+    "2a": {
+      "points": 2,
+      "manual": true,
+      "subparts": {
+        "explanation": "Why the rank doesn't depend on Δ"
+      }
+    }
+  }
+}

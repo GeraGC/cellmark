@@ -1,0 +1,53 @@
+{
+  "_comment": "What `cellmark test` expects from each test submission. See `cellmark test --help` and docs.",
+  "100013": {
+    "about": "right answers in unusual formats",
+    "others": {"score": 1, "flags": []},
+    "subparts": {
+      "1c.solution": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "2a.A1": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "2a.A2": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "2a.A3": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "2c.P": {"score": 1, "flags": ["FORMAT_ALT"]}
+    },
+    "flags": []
+  },
+  "100024": {
+    "about": "typical mistakes",
+    "subparts": {
+      "1a.rank": {"score": 0, "status": "wrong", "flags": []},
+      "1b.consistent": {"score": 0.6666667, "status": "partial", "flags": ["NO_CODE"]},
+      "1c.solution": {"score": 0, "flags": []},
+      "2a.A1": {"score": 1},
+      "2a.A2": {"score": 0},
+      "2a.A3": {"score": 1},
+      "2b.eigenvalues": {"score": 0, "flags": []},
+      "2c.P": {"score": 0, "flags": []},
+      "2d.D": {"score": 0, "status": "wrong", "flags": []}
+    },
+    "flags": [],
+    "total": 2.0
+  },
+  "100035": {
+    "about": "invalid P, D consistent with some eigenbasis (carry-forward)",
+    "others": {"score": 1, "flags": []},
+    "subparts": {
+      "2c.P": {"score": 0, "status": "wrong", "flags": []},
+      "2d.D": {"score": 1, "status": "own", "flags": ["CONSISTENCY"]}
+    }
+  },
+  "100046": {
+    "about": "typed someone else's ID; 1b only right with that ID's parameters",
+    "others": {"score": 1, "flags": []},
+    "subparts": {
+      "1b.consistent": {"score": 1, "status": "own", "flags": ["PARAMS_MISMATCH"]},
+      "1c.solution": {"score": 1, "status": "own", "flags": ["PARAMS_MISMATCH"]}
+    },
+    "flags": ["ID_MISMATCH"]
+  },
+  "100057": {
+    "about": "an infinite loop and a syntax error before exercise 1",
+    "others": {"score": 1, "flags": []},
+    "flags": []
+  }
+}

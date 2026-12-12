@@ -1,0 +1,39 @@
+{
+  "$schema": "../../src/cellmark/schema/config.schema.json",
+  "exam_id": "sample-sage",
+  "title": "Sample exam: linear algebra with SageMath",
+  "language": "en",
+  "template": "exam.ipynb",
+  "kernel": {"name": "sagemath", "display_name": "SageMath", "language": "sage"},
+  "students": {"id_pattern": "^[0-9]{6}$"},
+  "intake": {"mode": "plain", "filename_pattern": "^(?P<id>[0-9]{6})\\.ipynb$"},
+  "grader": {"file": "grader.py", "libs": ["sage"]},
+  "run": {"cell_timeout": 30, "parallel_kernels": 4},
+  "marking": {"carry_forward_fraction": 1.0, "pass_mark": 5},
+  "flags": {
+    "CONSISTENCY": "only consistent with the student's own earlier answers (their basis of W, their P), or not checkable against them",
+    "CONVENTION": "3b.7: gave P (from P to the canonical basis) instead of P⁻¹"
+  },
+  "test": {"solutions": "exam_solutions.ipynb", "blank_id": "200009",
+           "submissions": "tests/submissions", "expected": "tests/expected.json"},
+  "parts": {
+    "1a": {"points": 0.5, "subparts": {"A": "Matrix A"}},
+    "1b": {"points": 0.5, "subparts": {"rank": "Rank of A"}},
+    "1c": {"points": 0.5, "subparts": {"rref": "Reduced row echelon form"}},
+    "1d": {"points": 1.0, "subparts": {"ginv": "Generalised inverse"}},
+    "1e": {"points": 1.0, "subparts": {"consistent": "Consistent systems"}},
+    "1f": {"points": 1.0, "manual": true, "subparts": {"general": "General solution of Ax = b1"}},
+    "2a": {"points": 1.0, "subparts": {"dim_V": "Dimension of V", "basis_V": "Basis of V",
+                                       "dim_W": "Dimension of W", "basis_W": "Basis of W"}},
+    "2b": {"points": 1.0, "subparts": {"sum": "V+W", "dim_sum": "Dimension of V+W", "basis_sum": "Basis of V+W",
+                                       "int": "V∩W", "dim_int": "Dimension of V∩W", "basis_int": "Basis of V∩W"}},
+    "2c": {"points": 1.0, "subparts": {"V": "xᵢ ∈ V?", "W": "xᵢ ∈ W?", "sum": "xᵢ ∈ V+W?", "int": "xᵢ ∈ V∩W?"}},
+    "2d": {"points": 0.5, "subparts": {"coords": "Coordinates of v"}},
+    "3a": {"points": 0.5, "subparts": {"A1": "A1 diagonalisable?", "A2": "A2 diagonalisable?",
+                                       "A3": "A3 diagonalisable?", "A4": "A4 diagonalisable?"}},
+    "3b": {"points": 1.5, "subparts": {
+      "charpoly": "1. Characteristic polynomial", "eigenvalues": "2. Eigenvalues", "eigenvectors": "3. Eigenvectors",
+      "eigenspaces": "4. Eigenspaces", "basis_P": "5. Basis P of eigenvectors", "matrix_P": "6. Matrix in the basis P",
+      "change": {"label": "7. Change of basis canonical → P", "weight": 1}}}
+  }
+}

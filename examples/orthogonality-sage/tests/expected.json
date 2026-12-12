@@ -1,0 +1,188 @@
+{
+  "_comment": "Expectations from the policy (see the hand-over), not from the grader's output. Manual subparts (3c) are skipped. Points: 1a 1, 1b 1.5, 2a 1.5, 2b 1.5, 2c 1, 3a 1.5, 3b 1, 3c 1 (manual).",
+  "300013": {
+    "about": "right answers in other formats: a numeric string, a repeated value, another orthogonal basis, lists instead of vectors",
+    "others": {
+      "score": 1,
+      "flags": []
+    },
+    "subparts": {},
+    "flags": [],
+    "total": 9
+  },
+  "300024": {
+    "about": "typical mistakes: arithmetic slip, missing root, not orthogonal, v instead of its projection, decimal distance, wrong normal matrix, string as a vector",
+    "others": {
+      "score": 1,
+      "flags": []
+    },
+    "subparts": {
+      "1a.det": {
+        "score": 0,
+        "status": "wrong",
+        "flags": []
+      },
+      "1b.values": {
+        "score": 0,
+        "status": "wrong",
+        "flags": []
+      },
+      "2a.orthogonal_basis": {
+        "score": 0,
+        "status": "wrong",
+        "flags": []
+      },
+      "2b.projection": {
+        "score": 0,
+        "status": "wrong",
+        "flags": []
+      },
+      "2c.distance": {
+        "score": 0,
+        "status": "wrong",
+        "flags": [
+          "FORMAT_ALT"
+        ]
+      },
+      "3a.normal_matrix": {
+        "score": 0,
+        "status": "wrong",
+        "flags": []
+      },
+      "3b.coefficients": {
+        "score": 0,
+        "status": "wrong",
+        "flags": [
+          "FORMAT"
+        ]
+      }
+    },
+    "flags": [],
+    "total": 0.75
+  },
+  "300035": {
+    "about": "carry-forward: distance from the student's own (wrong) projection; solution of the student's own (wrong) normal matrix",
+    "others": {
+      "score": 1,
+      "flags": []
+    },
+    "subparts": {
+      "2b.projection": {
+        "score": 0,
+        "status": "wrong",
+        "flags": []
+      },
+      "2c.distance": {
+        "score": 1,
+        "status": "own",
+        "flags": [
+          "CONSISTENCY"
+        ]
+      },
+      "3a.normal_matrix": {
+        "score": 0,
+        "status": "wrong",
+        "flags": []
+      },
+      "3b.coefficients": {
+        "score": 1,
+        "status": "own",
+        "flags": [
+          "CONSISTENCY"
+        ]
+      }
+    },
+    "flags": [],
+    "total": 6.75
+  },
+  "300046": {
+    "about": "typed someone else's ID (300041, Δ = 1) in a file named 300046 (Δ = 6): answers right for the typed ID",
+    "others": {
+      "score": 1,
+      "flags": []
+    },
+    "subparts": {
+      "1a.det": {
+        "score": 1,
+        "status": "own",
+        "flags": [
+          "PARAMS_MISMATCH"
+        ]
+      },
+      "2b.projection": {
+        "score": 1,
+        "status": "own",
+        "flags": [
+          "PARAMS_MISMATCH"
+        ]
+      },
+      "2c.distance": {
+        "score": 1,
+        "status": "own",
+        "flags": [
+          "PARAMS_MISMATCH"
+        ]
+      },
+      "3a.normal_rhs": {
+        "score": 1,
+        "status": "own",
+        "flags": [
+          "PARAMS_MISMATCH"
+        ]
+      },
+      "3b.coefficients": {
+        "score": 1,
+        "status": "own",
+        "flags": [
+          "PARAMS_MISMATCH"
+        ]
+      }
+    },
+    "flags": [
+      "ID_MISMATCH"
+    ],
+    "total": 9
+  },
+  "300057": {
+    "about": "garbage and crashes: a string, a list of strings, an unassigned answer, a cell that raises, an infinite loop and a syntax error before exercise 1",
+    "others": {
+      "score": 1,
+      "flags": []
+    },
+    "subparts": {
+      "1b.values": {
+        "score": 0,
+        "status": "wrong",
+        "flags": [
+          "FORMAT"
+        ]
+      },
+      "2a.orthogonal_basis": {
+        "score": 0,
+        "status": "undefined",
+        "flags": []
+      },
+      "2b.projection": {
+        "score": 0,
+        "status": "wrong",
+        "flags": [
+          "FORMAT"
+        ]
+      },
+      "3a.normal_matrix": {
+        "score": 0,
+        "status": "wrong",
+        "flags": [
+          "FORMAT"
+        ]
+      },
+      "3b.coefficients": {
+        "score": 0,
+        "status": "undefined",
+        "flags": []
+      }
+    },
+    "flags": [],
+    "total": 2.75
+  }
+}

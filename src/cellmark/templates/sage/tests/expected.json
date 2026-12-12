@@ -1,0 +1,3 @@
+{
+  "_comment": "One entry per notebook in tests/submissions (named <id>.ipynb). See examples/*/tests/expected.json, and cellmark/testing.py for the format."
+}

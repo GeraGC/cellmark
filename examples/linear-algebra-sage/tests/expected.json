@@ -1,0 +1,76 @@
+{
+  "_comment": "What `cellmark test` expects from each test submission (see the docstring of cellmark/testing.py).",
+  "200013": {
+    "about": "right answers in unusual formats",
+    "others": {"score": 1, "flags": []},
+    "subparts": {
+      "2a.basis_V": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "2a.basis_W": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "2b.basis_sum": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "2c.W": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "2d.coords": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "3a.A1": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "3a.A2": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "3a.A3": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "3a.A4": {"score": 1, "flags": ["FORMAT_ALT"]},
+      "3b.basis_P": {"score": 1, "flags": ["FORMAT_ALT"]}
+    },
+    "flags": []
+  },
+  "200024": {
+    "about": "typical mistakes",
+    "subparts": {
+      "1a.A": {"score": 1, "flags": []},
+      "1b.rank": {"score": 0, "status": "wrong", "flags": []},
+      "1c.rref": {"score": 0, "status": "wrong", "flags": []},
+      "1d.ginv": {"score": 0, "status": "wrong", "flags": []},
+      "1e.consistent": {"score": 0.3333333, "status": "partial", "flags": ["NO_CODE"]},
+      "2a.dim_V": {"score": 0, "flags": []},
+      "2a.basis_V": {"score": 0, "flags": []},
+      "2c.V": {"score": 0.75, "flags": ["NO_CODE"]},
+      "2c.W": {"score": 1, "flags": ["NO_CODE"]},
+      "2c.sum": {"score": 0.5, "flags": ["NO_CODE"]},
+      "2c.int": {"score": 1, "flags": ["NO_CODE"]},
+      "3a.A1": {"score": 1, "flags": []},
+      "3a.A4": {"score": 0, "flags": []},
+      "3b.charpoly": {"score": 0, "flags": []},
+      "3b.eigenvectors": {"score": 0, "flags": ["FORMAT"]},
+      "3b.change": {"score": 0, "flags": ["CONVENTION"]}
+    },
+    "flags": []
+  },
+  "200035": {
+    "about": "carry-forward from the student's own A, basis of W and basis P (their G happens to be a generalised inverse of the right A too: accepted)",
+    "others": {"score": 1, "flags": []},
+    "subparts": {
+      "1a.A": {"score": 0, "status": "wrong", "flags": []},
+      "1b.rank": {"score": 1, "status": "own", "flags": []},
+      "1c.rref": {"score": 1, "status": "own", "flags": []},
+      "1d.ginv": {"score": 1, "status": "correct", "flags": []},
+      "1e.consistent": {"score": 1, "status": "own", "flags": []},
+      "2a.basis_W": {"score": 0, "status": "wrong", "flags": []},
+      "2d.coords": {"score": 1, "status": "own", "flags": ["CONSISTENCY"]},
+      "3b.basis_P": {"score": 0, "status": "wrong", "flags": []},
+      "3b.matrix_P": {"score": 1, "status": "own", "flags": ["CONSISTENCY"]},
+      "3b.change": {"score": 1, "status": "own", "flags": ["CONSISTENCY"]}
+    }
+  },
+  "200046": {
+    "about": "typed someone else's ID (Δ = 1 instead of 6)",
+    "others": {"score": 1, "flags": []},
+    "subparts": {
+      "1a.A": {"score": 1, "status": "own", "flags": ["PARAMS_MISMATCH"]},
+      "1c.rref": {"score": 1, "status": "own", "flags": ["PARAMS_MISMATCH"]},
+      "1d.ginv": {"score": 1, "status": "own", "flags": ["PARAMS_MISMATCH"]},
+      "1e.consistent": {"score": 1, "status": "own", "flags": ["PARAMS_MISMATCH"]},
+      "2c.W": {"score": 1, "status": "own", "flags": ["PARAMS_MISMATCH"]},
+      "2c.sum": {"score": 1, "status": "own", "flags": ["PARAMS_MISMATCH"]}
+    },
+    "flags": ["ID_MISMATCH"]
+  },
+  "200057": {
+    "about": "an infinite loop and a syntax error before exercise 1",
+    "others": {"score": 1, "flags": []},
+    "flags": []
+  }
+}

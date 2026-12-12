@@ -1,0 +1,27 @@
+{
+  "$schema": "../../src/cellmark/schema/config.schema.json",
+  "exam_id": "sample-numpy",
+  "title": "Sample exam: linear algebra with NumPy",
+  "language": "en",
+  "template": "exam.ipynb",
+  "kernel": {"name": "python3", "display_name": "Python 3", "language": "python"},
+  "students": {"id_pattern": "^[0-9]{6}$"},
+  "intake": {"mode": "plain", "filename_pattern": "^(?P<id>[0-9]{6})\\.ipynb$"},
+  "grader": {"file": "grader.py", "libs": ["numpy"]},
+  "run": {"cell_timeout": 20, "parallel_kernels": 4},
+  "marking": {"carry_forward_fraction": 1.0, "pass_mark": 5},
+  "flags": {"CONSISTENCY": "D checked against the student's own P, or P was not valid"},
+  "test": {"solutions": "exam_solutions.ipynb", "blank_id": "100009",
+           "submissions": "tests/submissions", "expected": "tests/expected.json"},
+  "parts": {
+    "1a": {"points": 1.0, "subparts": {"rank": "Rank of A"}},
+    "1b": {"points": 1.5, "subparts": {"consistent": "Which systems are consistent"}},
+    "1c": {"points": 1.5, "subparts": {"solution": "A solution of Ax = b1"}},
+    "1d": {"points": 1.0, "manual": true, "subparts": {"general": "General solution of Ax = b3"}},
+    "2a": {"points": 1.5, "subparts": {"A1": "A1 diagonalisable?", "A2": "A2 diagonalisable?",
+                                       "A3": "A3 diagonalisable?"}},
+    "2b": {"points": 1.0, "subparts": {"eigenvalues": "Eigenvalues of M"}},
+    "2c": {"points": 1.5, "subparts": {"P": "Matrix P of eigenvectors"}},
+    "2d": {"points": 1.0, "subparts": {"D": "D = P⁻¹MP"}}
+  }
+}

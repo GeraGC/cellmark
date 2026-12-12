@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=77"]  # license = "MIT" (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cellmark"
+version = "0.1.0"
+description = "Automatic and assisted grading of Jupyter notebook exams (SageMath, Python): property-based checks, carry-forward credit, and a browser review."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "The cellmark contributors"}]
+requires-python = ">=3.10"
+dependencies = [
+    "nbformat>=5.7",
+    "nbclient>=0.7",
+    "pygments>=2.10",
+    "mistune>=2.0",
+]
+keywords = ["jupyter", "grading", "autograder", "sagemath", "education", "notebook"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Framework :: Jupyter",
+    "Intended Audience :: Education",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+    "Topic :: Education :: Testing",
+]
+
+# OWNER: replace with the GitHub account or organization once the repository exists (also in docs/getting-started.md).
+[project.urls]
+Homepage = "https://github.com/OWNER/cellmark"
+Documentation = "https://github.com/OWNER/cellmark/tree/main/docs"
+Issues = "https://github.com/OWNER/cellmark/issues"
+Changelog = "https://github.com/OWNER/cellmark/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5", "jsonschema>=4", "ipykernel>=6", "numpy>=1.24"]
+
+[project.scripts]
+cellmark = "cellmark.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cellmark = ["i18n/*.json", "schema/*.json", "site/assets/*", "templates/**/*", "templates/*/tests/submissions/.gitkeep"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["examples/*/tests/submissions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+ignore = ["B905", "UP031", "E731", "B904"]
+
+[tool.ruff.lint.per-file-ignores]
+# Injected into kernels with exec(): they share one namespace and must stay Python 3.8-compatible.
+"src/cellmark/graderlib/*.py" = ["F403", "F405", "F821", "UP", "E402", "I001"]
+"examples/**/grader.py" = ["F403", "F405", "F821", "UP", "E402"]
+"src/cellmark/templates/**/grader.py" = ["F403", "F405", "F821", "UP", "E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "kernel: runs notebooks in a Jupyter kernel (slower)",
+    "sage: needs SageMath importable in this Python",
+    "browser: drives a real browser with Playwright (skipped when it is not installed)",
+]

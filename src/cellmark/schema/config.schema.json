@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cellmark:schema:config:1",
+  "title": "cellmark exam config",
+  "description": "config.json of an exam folder. Every key except \"parts\" has a default. Paths are relative to this file.",
+  "type": "object",
+  "required": [
+    "parts"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "exam_id": {
+      "type": "string",
+      "description": "identifies the exam in review files (default: the folder name)"
+    },
+    "title": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "description": "locale of reports and grader messages: en, ca",
+      "default": "en"
+    },
+    "template": {
+      "type": "string",
+      "description": "the blank exam notebook",
+      "default": "exam.ipynb"
+    },
+    "kernel": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Jupyter kernel name (jupyter kernelspec list)",
+          "default": "python3"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string",
+          "description": "python or sage",
+          "default": "python"
+        }
+      }
+    },
+    "students": {
+      "type": "object",
+      "properties": {
+        "id_var": {
+          "type": "string",
+          "default": "STUDENT_ID",
+          "description": "variable where the student types their ID"
+        },
+        "name_vars": {
+          "type": "object",
+          "properties": {
+            "first_name": {
+              "type": "string"
+            },
+            "last_name": {
+              "type": "string"
+            }
+          }
+        },
+        "id_pattern": {
+          "type": "string",
+          "description": "regular expression a student ID must match"
+        }
+      }
+    },
+    "intake": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "plain",
+            "moodle"
+          ],
+          "default": "plain"
+        },
+        "filename_pattern": {
+          "type": "string",
+          "description": "plain mode: regex with a named group (?P<id>...)"
+        },
+        "moodle_fullname": {
+          "type": "string",
+          "description": "moodle mode: how Moodle writes full names, e.g. \"{last_name}, {first_name}\""
+        }
+      }
+    },
+    "class_list": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": ".csv, .ods or .xlsx"
+        },
+        "columns": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "first_name": {
+              "type": "string"
+            },
+            "last_name": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "description": "how exercises and parts are found in the notebook (cell tags section:2b also work)",
+      "properties": {
+        "exercise_pattern": {
+          "type": "string"
+        },
+        "part_pattern": {
+          "type": "string"
+        },
+        "statement_skip_pattern": {
+          "type": "string"
+        },
+        "answer_prefix": {
+          "type": "string",
+          "default": "e{part}_",
+          "description": "how answer variables start: {part} (1a), {ex} (1), {letter} (a); e.g. e{part}_ or exercise_{ex}_{letter}"
+        },
+        "data_calls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "grader": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "default": "grader.py"
+        },
+        "libs": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "python",
+              "numpy",
+              "sage"
+            ]
+          },
+          "description": "check libraries to inject (default: sage for Sage kernels, none otherwise)"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "cell_timeout": {
+          "type": "number",
+          "default": 60
+        },
+        "parallel_kernels": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4
+        }
+      }
+    },
+    "marking": {
+      "type": "object",
+      "properties": {
+        "carry_forward_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "pass_mark": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "exam-specific flag codes and their meaning, for reviewers"
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "solutions": {
+          "type": "string"
+        },
+        "submissions": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "solutions_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "blank_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "parts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "points"
+        ],
+        "properties": {
+          "points": {
+            "type": "number",
+            "minimum": 0
+          },
+          "manual": {
+            "type": "boolean",
+            "description": "graded by hand: always pending until reviewed"
+          },
+          "subparts": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "pattern": "^[^.]+$"
+            },
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "description": "label"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "weight": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "manual": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "properties": {
+        "jupyter_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "a running Jupyter server, e.g. http://localhost:8888: adds 'Open in Jupyter' links to the student view"
+        },
+        "jupyter_root": {
+          "type": "string",
+          "description": "the folder that Jupyter server serves, relative to this file (default: the exam folder)"
+        },
+        "sagebrush": {
+          "type": "boolean",
+          "description": "experimental: 'Try in Sagebrush' links that open a student's code, up to a part, in a notebook running in the reviewer's browser (sagebrush.space). Only part of Sage works there"
+        },
+        "sagebrush_url": {
+          "type": "string",
+          "description": "the Sagebrush site the links open (default https://sagebrush.space/)"
+        }
+      }
+    }
+  }
+}
