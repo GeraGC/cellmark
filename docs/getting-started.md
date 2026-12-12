@@ -5,7 +5,7 @@
 cellmark needs Python 3.10 or later, and a Jupyter kernel for your exams' language.
 
 ```sh
-pip install "git+https://github.com/OWNER/cellmark"      # or, from a clone: pip install -e .
+pip install "git+https://github.com/GeraGC/cellmark"      # or, from a clone: pip install -e .
 cellmark --version
 ```
 

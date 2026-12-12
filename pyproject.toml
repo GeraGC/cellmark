@@ -34,12 +34,11 @@ classifiers = [
     "Topic :: Education :: Testing",
 ]
 
-# OWNER: replace with the GitHub account or organization once the repository exists (also in docs/getting-started.md).
 [project.urls]
-Homepage = "https://github.com/OWNER/cellmark"
-Documentation = "https://github.com/OWNER/cellmark/tree/main/docs"
-Issues = "https://github.com/OWNER/cellmark/issues"
-Changelog = "https://github.com/OWNER/cellmark/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/GeraGC/cellmark"
+Documentation = "https://github.com/GeraGC/cellmark/tree/main/docs"
+Issues = "https://github.com/GeraGC/cellmark/issues"
+Changelog = "https://github.com/GeraGC/cellmark/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "ruff>=0.5", "jsonschema>=4", "ipykernel>=6", "numpy>=1.24"]
