@@ -56,8 +56,10 @@ The original file name is kept in the roster, for the feedback files.
 | `review.csv` | one row per student and subpart | Read-only view of the marks and the review. |
 | `feedback.zip` | one HTML report per student | Moodle: *Upload multiple feedback files in a zip*. |
 
-The reports in `feedback.zip` are named after each student's original submission file, which is what Moodle's
-feedback upload uses to match them. Without Moodle, they are named `<id>.html`; send them however you like.
+The reports in `feedback.zip` are named after each student's original submission file, with `.html` instead of
+`.ipynb`: `Ann Smith_4321_assignsubmission_file_exam.html`. That is what Moodle's feedback upload uses to match
+them, so point intake at the files exactly as Moodle gave them, not at renamed copies. Plain mode names them after
+the input file too. With `--dir` (no intake) they are named `<id>.html`; send them however you like.
 
 Grades are provisional while manual subparts are pending. The overview marks those students, and the statistics
 count them.

@@ -5,6 +5,8 @@
 - **Grading mode**: `n` / `p` and ‹ › buttons go to the next or previous question (or student) that has
   something in the current filter.
 - **Fix**: in the grading mode by question, choosing another question in the list did nothing.
+- **Fix**: plain intake now looks for an ID among the parts of a file name that `filename_pattern` doesn't match
+  (`exam_123456 (1).ipynb`), as documented, before using the ID typed in the notebook.
 - **Fix**: keys written as `key=example(...)` showed the English "e.g." in exams in other languages (the prefix
   was fixed when the grader was loaded, before the exam's language was set). It is now added when the key is shown.
 

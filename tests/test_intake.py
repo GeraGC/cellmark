@@ -29,13 +29,18 @@ def test_plain_intake(tmp_path):
     make_nb(raw / "101.ipynb", "101", "Ann")
     make_nb(raw / "my exam.ipynb", "102")
     make_nb(raw / "anonymous.ipynb")
+    make_nb(raw / "exam_103 (1).ipynb", "103")
+    make_nb(raw / "exam_104_v2.ipynb", "999")
     paths = Paths(cfg)
     problems = run_intake(cfg, paths, log=lambda *a: None)
     assert problems == 1
-    assert sorted(os.listdir(paths.submissions)) == ["101.ipynb", "102.ipynb"]
+    assert sorted(os.listdir(paths.submissions)) == ["101.ipynb", "102.ipynb", "103.ipynb", "104.ipynb"]
     r = roster(paths)
     assert r["101.ipynb"]["first_name"] == "Ann" and r["my exam.ipynb"]["match"] == "notebook_id"
     assert r["anonymous.ipynb"]["match"] == "UNMATCHED"
+    # no filename_pattern match: an ID among the parts of the name, before the notebook's
+    assert r["exam_103 (1).ipynb"]["match"] == "filename_id"
+    assert r["exam_104_v2.ipynb"]["id"] == "104" and "notebook ID 999 != 104" in r["exam_104_v2.ipynb"]["notes"]
 
 
 def test_moodle_intake_with_class_list(tmp_path):

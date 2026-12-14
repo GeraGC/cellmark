@@ -1,7 +1,8 @@
 """Intake: raw submissions -> <submissions>/<id>.ipynb, and the roster (work/roster.csv).
 
-mode "plain":  files already carry the student ID in their name (config intake.filename_pattern), or the ID
-               typed in the notebook is used.
+mode "plain":  files carry the student ID in their name: matched by intake.filename_pattern, else one
+               token of the name that matches students.id_pattern (exam_123_v2.ipynb); else the ID typed in the
+               notebook is used.
 mode "moodle": files as Moodle's "Download all submissions" names them:
                "<full name>_<participant id>_assignsubmission_file_<student's file name>"; the ID comes from the
                class list, matched by full name (intake.moodle_fullname), then by an ID in the student's file name.
@@ -104,6 +105,11 @@ def run_intake(cfg, paths, log=print):
             if m:
                 sid, how = m.group("id"), "filename"
                 fn_ids = [sid]
+            else:
+                fn_ids = ids_in(fn)
+                cands = [i for i in fn_ids if not by_id or i in by_id]
+                if len(cands) == 1:
+                    sid, how = cands[0], "filename_id"
         if sid is None and nb_id and id_rx.fullmatch(nb_id) and (not by_id or nb_id in by_id):
             sid, how = nb_id, "notebook_id"
         if sid is None or not id_rx.fullmatch(sid):
