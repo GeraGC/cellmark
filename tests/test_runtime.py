@@ -90,6 +90,17 @@ def test_messages_are_localised():
     runtime.MESSAGES["expected_value"] = "The expected value is {key}."  # restore for other tests
 
 
+def test_example_key_is_localised_at_run_time():
+    # keys built when the grader is loaded, before the exam's language is set
+    src = GRADER + '\nCHECKS.append(check("3a", "eg", "g", chk_double, key=example([1, 2])))\n'
+    g = graderlib.exec_grader([], "grader.py", src)
+    try:
+        p = g["cellmark_main"]({"ID": "12"}, "12", {"id_var": "ID", "messages": {"for_example": r"\text{p. ex. }"}}, g)
+        assert sub(p, "3a.eg")["key_latex"] == r"\text{p. ex. }\left[1, 2\right]"
+    finally:
+        runtime.MESSAGES["for_example"] = r"\text{e.g. }"  # restore for other tests
+
+
 def test_check_needs_fn_or_manual():
     with pytest.raises(ValueError):
         check("1a", "x", "x")

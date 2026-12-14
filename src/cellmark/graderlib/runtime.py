@@ -248,6 +248,8 @@ def _default_latex(x, depth=0):
 def to_latex(x):
     if isinstance(x, Latex):
         return str(x)
+    if isinstance(x, _Example):
+        return trunc(msg("for_example") + (to_latex(x.x) or ""))
     for hook in reversed(_LATEX_HOOKS):
         try:
             r = hook(x)
@@ -261,9 +263,18 @@ def to_latex(x):
         return None
 
 
+class _Example(object):
+    """A key shown as an example. Rendered lazily: keys are often built when the grader is loaded, before the
+    exam's language is set, and the prefix must be in that language."""
+    __slots__ = ("x",)
+
+    def __init__(self, x):
+        self.x = x
+
+
 def example(x):
     """Key shown as an example of a correct answer, for non-unique answers (a basis, an eigenvector...)."""
-    return Latex(msg("for_example") + (to_latex(x) or ""))
+    return _Example(x)
 
 
 # ---------------------------------------------------------------- running the checks
