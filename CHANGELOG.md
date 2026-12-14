@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Grading mode**: `n` / `p` and ‹ › buttons go to the next or previous question (or student) that has
+  something in the current filter.
+- **Fix**: in the grading mode by question, choosing another question in the list did nothing.
+
 ## 0.1.0 (first public version)
 
 - **Grading.** Students answer in a plain notebook by assigning answer variables. A grader file (plain Python,

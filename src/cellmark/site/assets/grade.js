@@ -90,6 +90,8 @@
         "<span class='pill'><label><input type='radio' name='mode' value='question'" + (state.mode === "question" ? " checked" : "") +
         "> " + esc(U.by_question) + "</label> <label><input type='radio' name='mode' value='student'" +
         (state.mode === "student" ? " checked" : "") + "> " + esc(U.by_student) + "</label></span>";
+      var what = state.mode === "question" ? "question" : "student";
+      h += "<button type='button' id='g-prev' data-tip='" + esc(U["prev_" + what]) + "'>‹</button>";
       if (state.mode === "question") {
         h += "<select id='g-key'>" + subs.map(function (b) {
           var c = counts(b.key);
@@ -104,6 +106,7 @@
             " (" + esc(s.id) + ")" + (n ? "  (" + n + ")" : "  ✓") + "</option>";
         }).join("") + "</select>";
       }
+      h += "<button type='button' id='g-next' data-tip='" + esc(U["next_" + what]) + "'>›</button>";
       h += "<select id='g-filter'>" + ["todo", "unreviewed", "all"].map(function (f) {
         return "<option value='" + f + "'" + (state.filter === f ? " selected" : "") + ">" + esc(U["filter_" + f]) + "</option>";
       }).join("") + "</select><select id='g-flag'><option value=''>" + esc(U.any_flag) + "</option>" +
@@ -244,6 +247,18 @@
         return x.s.id === target.s.id && x.b.key === target.b.key; })) : 0;
       render();
     }
+    /* The next (d = 1) or previous (d = -1) question or student that has something in the current filter. */
+    function step(d) {
+      var field = state.mode === "question" ? "key" : "student";
+      var ids = state.mode === "question" ? subs.map(function (b) { return b.key; }) : all.map(function (s) { return s.id; });
+      var saved = state[field];
+      for (var k = ids.indexOf(saved) + d; k >= 0 && k < ids.length; k += d) {
+        state[field] = ids[k];
+        if (queue().length) { state.i = 0; sticky = {}; render(); return; }
+      }
+      state[field] = saved;
+      S.setMessage(U[state.mode === "question" ? "no_more_questions" : "no_more_students"]);
+    }
     function act(name, it, items) {
       if (name === "auto") return save(it, null, true).then(function () { go(1); });
       if (name === "zero") return save(it, 0, true);
@@ -277,13 +292,20 @@
         };
       });
       var el;
-      if ((el = $("#g-key"))) el.onchange = function () { state.key = el.value; state.i = 0; sticky = {}; render(); };
-      if ((el = $("#g-student"))) el.onchange = function () { state.student = el.value; state.i = 0; sticky = {}; render(); };
+      if ((el = $("#g-key"))) el.onchange = function () { state.key = this.value; state.i = 0; sticky = {}; render(); };
+      if ((el = $("#g-student"))) el.onchange = function () { state.student = this.value; state.i = 0; sticky = {}; render(); };
+      $("#g-prev").onclick = function () { step(-1); };
+      $("#g-next").onclick = function () { step(1); };
       $("#g-filter").onchange = function () { state.filter = this.value; state.i = 0; sticky = {}; render(); };
       $("#g-flag").onchange = function () { state.flag = this.value; state.i = 0; sticky = {}; render(); };
       root.querySelectorAll(".strip button").forEach(function (b) {
         b.onclick = function () { state.i = +b.getAttribute("data-i"); render(); };
       });
+      document.onkeydown = function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select")) return;
+        if (e.key === "n") step(1);
+        else if (e.key === "p") step(-1);
+      };
       if (!it) return;
       root.querySelectorAll("button[data-act]").forEach(function (b) {
         b.onclick = function () { act(b.getAttribute("data-act"), it, items); };
@@ -324,6 +346,8 @@
         else if (k === "e") { e.preventDefault(); pts.focus(); pts.select(); }
         else if (k === "c") { e.preventDefault(); com.focus(); }
         else if (k === "u") store.undo().then(render);
+        else if (k === "n") step(1);
+        else if (k === "p") step(-1);
       };
     }
 

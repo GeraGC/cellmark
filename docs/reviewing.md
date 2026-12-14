@@ -36,8 +36,9 @@ For each item you can:
 - **apply the same mark to every student with the same answer** *and* the same automatic verdict, at once;
 - **undo** (`u`).
 
-`j`/`k` (or the arrow keys) move through the queue, and `e` jumps to the points box. Marks and totals update
-everywhere in the site as you go.
+`j`/`k` (or the arrow keys) move through the queue, and `e` jumps to the points box. `n`/`p` (or the ‹ ›
+buttons next to the list) go to the next or previous question or student that has something in the current
+filter. Marks and totals update everywhere in the site as you go.
 
 Reviewed scores are stored as fractions of the subpart's maximum. If you change points in `config.json`, the
 review is rescaled with them.

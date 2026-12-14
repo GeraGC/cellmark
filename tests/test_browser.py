@@ -134,6 +134,34 @@ def test_identical_answers_and_undo(numpy_example, monkeypatch, browser):
     assert not errors
 
 
+def test_queue_navigation(numpy_example, monkeypatch, browser):
+    """Choosing another question or student in the list, the buttons and the n / p keys all change the queue."""
+    monkeypatch.chdir(numpy_example)
+    assert main(["all", "--dir", "tests/submissions"]) == 0
+    page, errors = page_for(browser, f"file://{numpy_example}/site/grade.html#q=1a.rank&f=all")
+    keys = page.eval_on_selector_all("#g-key option", "els => els.map(e => e.value)")
+    page.select_option("#g-key", keys[2])
+    page.wait_for_function(f"location.hash.indexOf('q={keys[2]}') >= 0")
+    assert page.input_value("#g-key") == keys[2]
+    page.keyboard.press("n")  # with the filter "all", every question has a queue
+    page.wait_for_function(f"location.hash.indexOf('q={keys[3]}') >= 0")
+    page.click("#g-prev")
+    page.wait_for_function(f"location.hash.indexOf('q={keys[2]}') >= 0")
+    page.check("input[name=mode][value=student]")
+    page.wait_for_selector("#g-student")
+    ids = page.eval_on_selector_all("#g-student option", "els => els.map(e => e.value)")
+    assert page.input_value("#g-student") == ids[0]
+    page.click("#g-next")
+    page.wait_for_function(f"location.hash.indexOf('s={ids[1]}') >= 0")
+    page.keyboard.press("p")
+    page.wait_for_function(f"location.hash.indexOf('s={ids[0]}') >= 0")
+    page.keyboard.press("p")  # nothing before the first one: a message, and we stay
+    page.wait_for_function("document.querySelector('.savebar').innerText.indexOf('No more students') >= 0")
+    page.select_option("#g-student", ids[-1])
+    page.wait_for_function(f"location.hash.indexOf('s={ids[-1]}') >= 0")
+    assert not errors
+
+
 def test_config_page(numpy_example, monkeypatch, browser, tmp_path):
     monkeypatch.chdir(numpy_example)
     assert main(["report"]) == 0  # no results yet: the site is still built, with the config page
